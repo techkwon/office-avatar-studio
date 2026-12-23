@@ -33,7 +33,7 @@ nav{border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}nav div{max-widt
 figure{margin:0}figcaption{font-size:15px;color:var(--dim);margin-top:8px;line-height:1.5}.pair figcaption{color:var(--ink);margin-top:0}
 .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;padding:34px 0;border-top:1px solid var(--line)}.step:last-child{padding-bottom:0}
 .step time{display:block;color:var(--s1);font-weight:700;font-size:16px;margin-bottom:4px}
-.pics{display:grid;gap:14px;align-content:start}.p2{grid-template-columns:1fr 1fr}
+.pics{display:grid;gap:14px;align-content:start}.p2{grid-template-columns:1fr 1fr}.r2{grid-template-columns:minmax(0,.764fr) minmax(0,1.657fr)}.wide{grid-column:1/-1}
 #plot{position:relative}#plot svg{display:block;width:100%;height:340px;overflow:visible}#plot text{font:14px "Pretendard Variable",Pretendard,sans-serif;fill:var(--dim)}#plot .v{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;fill:var(--ink);font-weight:700;font-size:15px}
 #tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.45;width:190px}
 .key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin:0 0 10px;padding:0;list-style:none}.key li{display:flex;align-items:center;gap:8px;margin:0}.key i{width:22px;height:4px;border-radius:2px;background:var(--s1)}.key .b{background:var(--s2)}
@@ -41,7 +41,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700}td:nth-child(-n+3){white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 56px}
 .brown{background:#2b1e1c;color:#fbf1ea}.brown h3{color:#f3c6c1}.brown .two{gap:26px 56px}.brown p{margin:0}
-@media(max-width:760px){body{font-size:16px}#top{padding-top:36px}#top .in,.step{grid-template-columns:minmax(0,1fr)}.pairs{grid-template-columns:minmax(0,1fr)}#plot svg{height:290px}th,td{padding-right:10px;font-size:14px}}
+@media(max-width:760px){body{font-size:16px}#top{padding-top:36px}#top .in,.step{grid-template-columns:minmax(0,1fr)}.pairs,.r2{grid-template-columns:minmax(0,1fr)}#plot svg{height:290px}th,td{padding-right:10px;font-size:14px}}
 @media(min-width:761px){#top .in{min-height:560px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -81,8 +81,11 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <h2>시간 순서</h2>
 <p class="lead">시각은 모두 한국 시간</p>
 
-<article class="step"><div><time>12. 22.(화) 21:23</time><h3>두 방식으로 동시에 시작</h3></div>
-<ul><li>코드판: 블렌더 없이 웹 코드로 그림</li><li>블렌더판: 3D 제작 프로그램 블렌더로 만듦</li><li>21:48 첫 얼굴이 나옴. 두 판 모두 많이 어색했음</li></ul></article>
+<article class="step"><div><time>12. 22.(화) 21:23</time><h3>두 방식으로 동시에 시작</h3>
+<ul><li>코드판: 블렌더 없이 웹 코드로 그림</li><li>블렌더판: 3D 제작 프로그램 블렌더로 만듦</li><li>21:48 첫 얼굴이 나옴. 두 판 모두 많이 어색했음</li></ul></div>
+<div class="pics p2">
+<figure><img src="img/process-1-first-code.webp" width="1080" height="1350" alt="코드판 첫 얼굴. 앞머리가 성기고 입술이 두꺼운 어색한 얼굴" loading="lazy"><figcaption>코드판 첫 얼굴. 12. 22.(화) 21:48</figcaption></figure>
+<figure><img src="img/process-2-first-blender.webp" width="864" height="1080" alt="블렌더판 첫 얼굴. 아직 머리카락이 없는 얼굴" loading="lazy"><figcaption>블렌더판 첫 얼굴. 같은 때</figcaption></figure></div></article>
 
 <article class="step"><div><time>12. 22.(화) 22:10</time><h3>말 대신 그림을 기준으로 삼음</h3>
 <ul><li>AI로 만든 캐릭터 설계도 2장을 기준으로 정함</li><li>말로 설명할 때보다 크게 좋아짐</li><li>보여 주기 전 검사도 넣음. 만든 과정을 모르는 심사 AI가 이상한 곳이 없다고 해야 통과</li></ul></div>
@@ -90,13 +93,22 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 
 <article class="step"><div><time>12. 22.(화) 23:25 ~ 12. 23.(수) 01:45</time><h3>두 판의 새 얼굴이 나옴</h3>
 <ul><li>23:25 코드판 새 얼굴. 설계도와 닮기 시작</li><li>01:06 코드판 1차 완성. 그때 기준으로 100점에 62점</li><li>01:45 블렌더판 새 얼굴과 전신</li></ul></div>
-<div class="pics p2"><figure><img src="img/code-body.webp" alt="코드판 전신" loading="lazy"><figcaption>코드판 전신. 12. 23.(수) 낮까지 더 다듬은 모습</figcaption></figure><figure><img src="img/code-back.webp" alt="코드판 뒷모습" loading="lazy"><figcaption>코드판 뒷모습. 같은 때</figcaption></figure></div></article>
+<div class="pics p2"><figure><img src="img/process-3-new-code.webp" width="960" height="1440" style="aspect-ratio:3/4;object-fit:cover" alt="코드판 새 얼굴. 분홍 가디건에 머리를 한쪽으로 묶음" loading="lazy"><figcaption>코드판 새 얼굴. 12. 22.(화) 23:25</figcaption></figure>
+<figure><img src="img/process-4-new-blender.webp" width="1100" height="1440" style="aspect-ratio:3/4;object-fit:cover" alt="블렌더판 새 얼굴. 분홍 가디건에 머리를 한쪽으로 묶음" loading="lazy"><figcaption>블렌더판 새 얼굴. 12. 23.(수) 01:45</figcaption></figure>
+<figure><img src="img/code-body.webp" alt="코드판 전신" loading="lazy"><figcaption>코드판 전신. 12. 23.(수) 낮까지 더 다듬은 모습</figcaption></figure><figure><img src="img/code-back.webp" alt="코드판 뒷모습" loading="lazy"><figcaption>코드판 뒷모습. 같은 때</figcaption></figure></div></article>
 
-<article class="step"><div><time>12. 23.(수) 10:40 ~ 12:46</time><h3>비교하고, 장점만 합침</h3></div>
-<ul><li>얼굴은 코드판, 옷과 빛은 블렌더판이 나았음</li><li>사람이 블렌더판의 눈가와 옆모습이 그림과 다르다고 짚음. 설계도와 나란히 놓고 다시 맞춤</li><li>12:23 통합 결정. 코드판 얼굴에 블렌더판의 머리, 니트, 빛을 합침</li><li>12:46 같은 심사에서 통합판 64.5점, 코드판 61점, 블렌더판 53점</li></ul></article>
+<article class="step"><div><time>12. 23.(수) 10:40 ~ 12:46</time><h3>비교하고, 장점만 합침</h3>
+<ul><li>얼굴은 코드판, 옷과 빛은 블렌더판이 나았음</li><li>사람이 블렌더판의 눈가와 옆모습이 그림과 다르다고 짚음. 설계도와 나란히 놓고 다시 맞춤</li><li>12:23 통합 결정. 코드판 얼굴에 블렌더판의 머리, 니트, 빛을 합침</li><li>12:46 같은 심사에서 통합판 64.5점, 코드판 61점, 블렌더판 53점</li></ul></div>
+<div class="pics r2">
+<figure><img src="img/process-5-refined-blender.webp" width="1100" height="1440" alt="더 다듬은 블렌더판 얼굴" loading="lazy"><figcaption>더 다듬은 블렌더판 얼굴. 10:40</figcaption></figure>
+<figure><img src="img/process-6-side-compare.webp" width="1500" height="905" alt="옆모습 비교. 왼쪽은 설계도, 오른쪽은 블렌더판" loading="lazy"><figcaption>옆모습 비교. 왼쪽은 설계도, 오른쪽은 블렌더판. 12:20</figcaption></figure>
+<figure class="wide"><img src="img/process-7-four-compare.webp" width="1560" height="1677" alt="앞, 비스듬히, 옆에서 본 얼굴 비교. 왼쪽부터 설계도, 코드판, 블렌더판, 첫 통합판" loading="lazy"><figcaption>왼쪽부터 설계도, 코드판, 블렌더판, 첫 통합판. 12:46. 사진 안의 "주신 그림"은 AI로 만든 설계도를 뜻함</figcaption></figure></div></article>
 
-<article class="step"><div><time>12. 23.(수) 12:53 ~ 17:47</time><h3>멈출 때를 정하고 열 번 고침</h3></div>
-<ul><li>처음 규칙: 최고점을 5회 연속 못 넘으면 끝. 나중에 모두 10회까지만 하기로 바꿈</li><li>13:48 스튜디오 첫 화면. 표정, 동작, 대사, 배경, 조명, 사진 저장</li><li>17시쯤 시선 고침. 보는 사람보다 약 10도 위를 보던 것을 바로잡음</li><li>17:47 최종본 결정</li></ul></article>
+<article class="step"><div><time>12. 23.(수) 12:53 ~ 17:47</time><h3>멈출 때를 정하고 열 번 고침</h3>
+<ul><li>처음 규칙: 최고점을 5회 연속 못 넘으면 끝. 나중에 모두 10회까지만 하기로 바꿈</li><li>13:48 스튜디오 첫 화면. 표정, 동작, 대사, 배경, 조명, 사진 저장</li><li>17시쯤 시선 고침. 보는 사람보다 약 10도 위를 보던 것을 바로잡음</li><li>17:47 최종본 결정</li></ul></div>
+<div class="pics">
+<figure><img src="img/process-8-final-face.webp" width="1337" height="2000" alt="앞, 비스듬히, 옆에서 본 얼굴 비교. 위부터 설계도, 첫 통합판, 최종본" loading="lazy"><figcaption>위부터 설계도, 첫 통합판, 최종본. 17:47. 사진 안의 "주신 그림"은 AI로 만든 설계도를 뜻함. 77.0점은 이어 더한 값이고, 10회차만 따로 매긴 평균은 61.5점</figcaption></figure>
+<figure><img src="img/process-9-final-body.webp" width="1600" height="1143" alt="최종본 전신. 앞, 옆, 뒤" loading="lazy"><figcaption>최종본 전신. 앞, 옆, 뒤. 17:47</figcaption></figure></div></article>
 
 <article class="step"><div><time>12. 23.(수) 20:00쯤 ~ 20:51</time><h3>데모를 넣고 웹에 공개</h3></div>
 <ul><li>저절로 움직이는 데모 3편을 넣음. 첫 출근, 즐거운 수업, 노을에서 밤까지. 한 편 약 25초</li><li>AI 작업 환경에서 웹에 올리는 주소가 막힘. 사람이 허용 목록에 넣어서 풀림</li><li>20:51 공개</li></ul></article>
