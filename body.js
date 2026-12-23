@@ -1,0 +1,31 @@
+// bones: a pose is a handful of targets (where the wrists and feet are, how the back bends); the joints between are solved.
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mulS=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const MM=(a,b)=>{const o=new Array(9);for(let r=0;r<3;r++)for(let c=0;c<3;c++)o[r*3+c]=a[r*3]*b[c]+a[r*3+1]*b[3+c]+a[r*3+2]*b[6+c];return o},MV=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]],TR=m=>[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]],ID=[1,0,0,0,1,0,0,0,1];
+export const eul=(x,y,z)=>{const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z);return[c*e+d*b*f,-c*f+d*b*e,d*a,a*f,a*e,-b,-d*e+c*b*f,d*f+c*b*e,c*a]};
+const axis=(u,t)=>{const c=Math.cos(t),s=Math.sin(t),k=1-c,[x,y,z]=u;return[c+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,c+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,c+z*z*k]};
+const frame=(u,n)=>{const a=norm(u),b=norm(cross(n,a)),c=cross(a,b);return[a[0],b[0],c[0],a[1],b[1],c[1],a[2],b[2],c[2]]};
+const FING=['thumb','idx','mid','ring','pinky'];
+export function makeBody(E,M){
+  const B=E.BI,J=Object.fromEntries(M.bones.map(b=>[b.n,b.at])),W={},out=E.bones;
+  const put=(n,R,t)=>{W[n]={R,t};const o=B[n]*12;for(let r=0;r<3;r++){out[o+r*4]=R[r*3];out[o+r*4+1]=R[r*3+1];out[o+r*4+2]=R[r*3+2];out[o+r*4+3]=t[r]}},at=(n,p)=>add(MV(W[n].R,p),W[n].t),turn=(n,par,Q)=>{const c=J[n],p=W[par],R=MM(p.R,Q);put(n,R,add(MV(p.R,sub(c,MV(Q,c))),p.t))},fix=(n,R,c)=>put(n,R,sub(c,MV(R,J[n])));
+  // resting shape of arms and hands
+  const H={};for(const[s,g]of[['L',1],['R',-1]]){const h=J['hand'+s],d=norm(sub(J['mid'+s+'1'],h)),ac=norm(sub(J['pinky'+s+'1'],J['idx'+s+'1']));let n=norm(cross(d,ac));const th=dot(sub(J['thumb'+s+'3'],J['idx'+s+'1']),n);if(th<0)n=mulS(n,-1);const ax={};for(const f of FING){const a=J[f+s+'1'],b=J[f+s+'2'],c=J[f+s+'3'];const dd=norm(sub(c,a));ax[f]=norm(cross(dd,n));if(f==='thumb')ax[f]=norm(add(mulS(ax[f],.55),mulS(d,-.62*g*0-.0)));ax[f+'u']=norm(sub(b,a))}
+    H[s]={d,n,F:TR(frame(d,n)),ax,g,sh:J['arm'+s],el:J['fore'+s],wr:h,l1:len(sub(J['fore'+s],J['arm'+s])),l2:len(sub(h,J['fore'+s])),u2:norm(sub(h,J['fore'+s]))};const P=[0,0,-1],N=cross(sub(h,J['arm'+s]),P);H[s].A1=TR(frame(sub(J['fore'+s],J['arm'+s]),N));H[s].A2=TR(frame(H[s].u2,N))}
+  const L={};for(const s of'LR'){const a=J['thigh'+s],b=J['shin'+s],c=J['foot'+s],N=cross(sub(c,a),[0,0,1]);L[s]={a,b,c,l1:len(sub(b,a)),l2:len(sub(c,b)),A1:TR(frame(sub(b,a),N)),A2:TR(frame(sub(c,b),N))}}
+  const two=(S,T,l1,l2,pole)=>{let d=sub(T,S),D=len(d);const mx=(l1+l2)*.9995,mn=Math.abs(l1-l2)*1.02+.02;if(D>mx){T=add(S,mulS(d,mx/D));D=mx}else if(D<mn){T=add(S,mulS(d,mn/D));D=mn}const u=norm(sub(T,S)),a=(l1*l1-l2*l2+D*D)/(2*D),h=Math.sqrt(Math.max(0,l1*l1-a*a));let p=sub(pole,mulS(u,dot(pole,u)));p=norm(p);return{E:add(add(S,mulS(u,a)),mulS(p,h)),T,N:cross(sub(T,S),pole)}};
+  /** P: hip [x,y,z] shift, hipR, spine, chest, neck, head: [pitch,yaw,roll]; armL/armR {p,f,n,pole,c,sp}; footL/footR {p,yaw,heel} */
+  function pose(P){
+    const rt=P.root||0,G=eul(0,rt,0),gc=[0,0,.03],g3=p=>add(MV(G,sub(p,gc)),gc),h=P.hipR,Q=MM(G,eul(...h)),c=J.hips;put('hips',Q,sub(g3(add(c,P.hip)),MV(Q,c)));turn('spine','hips',eul(...P.spine));turn('chest','spine',eul(...P.chest));turn('neck','chest',eul(...P.neck));turn('head','neck',eul(...P.head));
+    for(const s of'LR'){const q=H[s],a=P['arm'+s],g=q.g;turn('clav'+s,'chest',eul(0,-g*(a.fw||0),g*(a.up||0)));const S=at('clav'+s,q.sh),C=W.chest,T0=add(MV(C.R,a.p),C.t),w=v=>MV(C.R,v),r=two(S,T0,q.l1,q.l2,w(a.pole||[g*.25,-.15,-1]));
+      const R1=MM(frame(sub(r.E,S),r.N),q.A1);fix('arm'+s,R1,S);let R2=MM(frame(sub(r.T,r.E),r.N),q.A2);const f=norm(w(a.f)),Rh=MM(frame(f,w(a.n)),q.F);
+      // the turn of the hand is shared with the forearm
+      const e=norm(cross(q.u2,q.n)),v=MV(TR(R2),MV(Rh,e)),v2=norm(sub(v,mulS(q.u2,dot(v,q.u2)))),tw=Math.atan2(dot(cross(e,v2),q.u2),dot(e,v2));R2=MM(R2,axis(q.u2,tw*.6));fix('fore'+s,R2,r.E);fix('hand'+s,Rh,r.T);
+      const cu=a.c||[.2,.25,.3,.35,.4],sp=a.sp||0;FING.forEach((n,i)=>{const k=cu[i],x=q.ax[n],y=i?[k*.95,k*1.15,k*.75]:[k*.45,k*.7,k*.8],s0=i?axis(q.n,g*sp*[0,-.10,-.02,.06,.13][i]*(1-Math.min(1,k))):ID;turn(n+s+'1','hand'+s,MM(s0,axis(x,y[0])));turn(n+s+'2',n+s+'1',axis(x,y[1]));turn(n+s+'3',n+s+'2',axis(x,y[2]))})}
+    for(const s of'LR'){const q=L[s],f=P['foot'+s],tj=J['toe'+s],Y=eul(0,(f.yaw||0)+rt,0),Rf=MM(Y,eul(f.heel||0,0,0)),Tt=g3(add(tj,f.p)),A=add(Tt,MV(Rf,sub(q.c,tj))),S=at('hips',q.a),r=two(S,A,q.l1,q.l2,MV(Y,[0,0,1]));fix('thigh'+s,MM(frame(sub(r.E,S),r.N),q.A1),S);fix('shin'+s,MM(frame(sub(r.T,r.E),r.N),q.A2),r.E);
+      const d=sub(r.T,A);fix('foot'+s,Rf,add(A,d));fix('toe'+s,Y,add(Tt,d));const F=E.S.feet[s==='L'?0:1];F[0]=Tt[0];F[1]=Tt[2]-.075;F[2]=Math.max(0,Tt[1]-tj[1]+(f.heel||0)*.03)}
+  }
+  return{pose,J,W,at,H}}
+// the way she stands when nothing is asked of her
+export const rest=()=>({hip:[0,0,0],hipR:[0,0,0],spine:[0,0,0],chest:[0,0,0],neck:[0,0,0],head:[0,0,0],
+  armL:{p:[.272,.966,.080],f:[.03,-1,.10],n:[-1,0,-.25],pole:[.35,-.1,-1],c:[.25,.30,.38,.44,.50],up:-.03,fw:0},armR:{p:[-.276,.966,.080],f:[-.03,-1,.10],n:[1,0,-.25],pole:[-.35,-.1,-1],c:[.25,.30,.38,.44,.50],up:-.03,fw:0},footL:{p:[0,0,0],yaw:0,heel:0},footR:{p:[0,0,0],yaw:0,heel:0}});
+export const mix=(a,b,t)=>{if(typeof a==='number')return a+(b-a)*t;if(Array.isArray(a))return a.map((v,i)=>v+(b[i]-v)*t);const o={};for(const k in a)o[k]=k in b?mix(a[k],b[k],t):a[k];for(const k in b)if(!(k in a))o[k]=b[k];return o};
