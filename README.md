@@ -2,6 +2,7 @@
 
 - 가상의 직장인 아바타를 돌려 보고, 표정과 동작을 바꾸는 웹페이지
 - 공개 주소: https://office-avatar-studio.netlify.app
+- 제작 과정 글: https://techkwon.github.io/office-avatar-studio/
 - 설치할 것 없음. 브라우저에서 바로 열림
 
 ## 할 수 있는 것
