@@ -59,7 +59,10 @@ export function makeLife(E,M,F,B,rnd=Math.random){
   const byF=Object.fromEntries(FACES.map(f=>[f[0],f])),byM=Object.fromEntries(MOVES.map(m=>[m[0],m])),byS=Object.fromEntries(STANCE.map(m=>[m[0],m]));
   const face=()=>byF[O.face][2];
   function speechAt(T,s){const K=s.keys;let i=0,j=K.length;while(i<j){const m=i+j>>1;if(K[m][0]<=T)i=m+1;else j=m}return K[Math.max(0,i-1)][1]}
-  O.play=(k,then)=>{O.move=k;O.moveT=0;O.after=then||null};O.say=(s)=>{O.talk=s;O.talkT=0};O.stop=()=>{O.talk=null;O.move=null};
+  O.play=(k,then)=>{cut();O.move=k;O.moveT=0;O.after=then||null};O.say=(s)=>{O.talk=s;O.talkT=0};O.stop=()=>{cut();O.talk=null;O.move=null};
+  // a motion that is broken off goes over into the next one from where she is
+  const glide=(a,b,k)=>{if(typeof b==='number')return typeof a==='number'?a+(b-a)*k:b;if(Array.isArray(b))return Array.isArray(a)?b.map((x,i)=>glide(a[i],x,k)):b;if(b&&typeof b==='object'){const o={};for(const n in b)o[n]=glide(a?a[n]:undefined,b[n],k);return o}return b};
+  let mvWas=null,mvFrom=null,mvW=1;const cut=()=>{if(O.move&&mvWas){mvFrom=mvWas;if(mvFrom.root)mvFrom.root=((mvFrom.root+PI)%(2*PI)+2*PI)%(2*PI)-PI;mvW=0}};
   O.update=dt=>{dt=Math.min(dt,.1);t+=dt;const goal=JSON.parse(JSON.stringify(ZERO)),m=O.man;blend(goal,face(),O.strength);
     // speech
     let sh=null;if(O.talk){O.talkT+=dt;if(O.talkT>O.talk.dur)O.talk=null;else sh=VI[speechAt(O.talkT+.03,O.talk)]}
@@ -78,6 +81,7 @@ export function makeLife(E,M,F,B,rnd=Math.random){
     poseWas=JSON.parse(JSON.stringify(P));
     tw+=(((O.talk||O.mic>.05)&&O.gesture&&!O.move?1:0)-tw)*Math.min(1,dt*2.6);if(tw>.01)talkMove(P,t,tw);
     if(O.move){const mv=byM[O.move];O.moveT+=dt*O.speed;if(O.moveT>=mv[2]){const f=O.after;O.move=null;f&&f()}else mv[3](P,O.moveT,mv[2])}
+    if(mvW<1&&mvFrom){mvW=Math.min(1,mvW+dt/.55);const Q=glide(mvFrom,P,ss(0,1,mvW));for(const n in Q)P[n]=Q[n]}mvWas=O.move||mvW<1?JSON.parse(JSON.stringify(P)):null;
     const A=amp,sw=nz(t*.42,1);plus(P.hip,[sw*.0055*A,-Math.abs(sw)*.0008*A,nz(t*.33,5)*.003*A]);P.hipR[2]+=sw*.010*A;P.spine[2]-=sw*.013*A;P.spine[0]+=nz(t*.30,7)*.006*A;P.chest[1]+=nz(t*.27,9)*.012*A;P.neck[0]+=nz(t*.41,11)*.008*A;P.head[1]+=nz(t*.35,13)*.026*A;P.head[0]+=nz(t*.44,15)*.013*A;P.head[2]+=nz(t*.29,17)*.014*A;
     const br=O.breath?Math.sin(t*1.5)+.22*Math.sin(t*3+.6):0;P.chest[0]-=br*.0035;P.armL.up=(P.armL.up||0)+br*.004;P.armR.up=(P.armR.up||0)+br*.004;
     P.head[1]+=L[0]*.42;P.neck[1]+=L[0]*.16;P.head[0]+=-L[1]*.36;P.neck[0]-=L[1]*.12;
