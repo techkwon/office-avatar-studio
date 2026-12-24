@@ -29,7 +29,7 @@ export function speech(text,rate=1){const K=[],C=[];let t=.06;const u=.165/rate,
       else if(/[.!?。…]/.test(c)){put(0,'_');t+=.42/rate}else if(/[,;:~]/.test(c)){put(0,'_');t+=.24/rate}else if(/\s/.test(c)){put(0,'_');t+=.07/rate}else if(/[ㅋㅎ]/.test(c)){put(0,'A');put(u*.5,'S');t+=u}else t+=.02}}
   put(0,'_');return{keys:K,dur:t+.16,chars:C}}
 // ---------- motions. Each takes the resting pose and bends it. w: how far into it (0 to 1)
-const wst=(t,d,a,b)=>ss(0,a,t)*(1-ss(d-b,d,t)),arm=(P,s,q,w)=>{const A=P['arm'+s],g=s==='L'?1:-1,k=ss(0,1,w),B=Math.sin(k*PI);const o=mix(A,q,k);o.p=[o.p[0]+g*.05*B*(q.arc??1),o.p[1],o.p[2]+.05*B*(q.arc??1)];P['arm'+s]=o};
+const wst=(t,d,a,b)=>ss(0,a,t)*(1-ss(d-b,d,t)),arm=(P,s,q,w)=>{const A=P['arm'+s],g=s==='L'?1:-1,k=ss(0,1,w),B=Math.sin(k*PI);const o=mix(A,{id:0,...q},k);o.p=[o.p[0]+g*.05*B*(q.arc??1),o.p[1],o.p[2]+.05*B*(q.arc??1)];P['arm'+s]=o};
 const mir=q=>({...q,p:[-q.p[0],q.p[1],q.p[2]],f:[-q.f[0],q.f[1],q.f[2]],n:[-q.n[0],q.n[1],q.n[2]],pole:[-q.pole[0],q.pole[1],q.pole[2]]}),OPEN=[.12,.06,.06,.09,.12];
 const plus=(a,b)=>{for(let i=0;i<3;i++)a[i]+=b[i]};
 export const STANCE=[['easy','편한 자세',P=>P],['clasp','두 손 모으기',P=>{P.armL={p:[.045,1.0,.215],f:[-.75,-.6,.1],n:[-.2,-.2,-1],pole:[1,-.3,-.4],c:[.25,.25,.28,.3,.32],up:0,fw:.05};P.armR={p:[-.04,1.01,.235],f:[.75,-.6,.1],n:[.2,-.2,-1],pole:[-1,-.3,-.4],c:[.25,.22,.25,.28,.3],up:0,fw:.05};return P}],
@@ -73,7 +73,7 @@ export function makeLife(E,M,F,B,rnd=Math.random){
     if(t>sT){sT=t+.7+rnd()*2.3;sN=[(rnd()-.5)*.05,(rnd()-.5)*.028]}for(const i of[0,1])sac[i]+=(sN[i]*(O.eye?.45:1)-sac[i])*Math.min(1,dt*28);
     amp+=((O.sway?1:0)-amp)*Math.min(1,dt*2.5);const kl=Math.min(1,dt*3.4);for(const i of[0,1])L[i]+=((O.follow?O.look[i]:0)-L[i])*kl;
     // the pose
-    const P=rest();byS[O.stance][2](P);if(O.stance!==lastSt){stFrom=poseWas;stW=0;lastSt=O.stance}
+    const P=rest();byS[O.stance][2](P);P.armL.id??=0;P.armR.id??=0;if(O.stance!==lastSt){stFrom=poseWas;stW=0;lastSt=O.stance}
     if(stW<1&&stFrom){stW=Math.min(1,stW+dt/.7);const k=ss(0,1,stW);for(const a of['armL','armR'])P[a]=mix(stFrom[a],P[a],k);for(const a of['hip','hipR','spine'])P[a]=mix(stFrom[a],P[a],k)}
     poseWas=JSON.parse(JSON.stringify(P));
     tw+=(((O.talk||O.mic>.05)&&O.gesture&&!O.move?1:0)-tw)*Math.min(1,dt*2.6);if(tw>.01)talkMove(P,t,tw);

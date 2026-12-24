@@ -3,6 +3,7 @@
 - 가상의 직장인 아바타를 돌려 보고, 표정과 동작을 바꾸는 웹페이지
 - 공개 주소: https://office-avatar-studio.netlify.app
 - 제작 과정 글: https://techkwon.github.io/office-avatar-studio/
+- 회차별 시간, 점수, 사진: [ROUNDS.md](ROUNDS.md)
 - 설치할 것 없음. 브라우저에서 바로 열림
 
 ## 할 수 있는 것
@@ -45,6 +46,7 @@ python3 -m http.server 8000
 | `engine.js`, `gl.js` | 3D 그리기 |
 | `core.bin`, `hair.bin`, `model.json`, `*.webp` | 모델과 그림 |
 | `docs` | 제작 과정 글과 사진(깃허브 페이지) |
+| `ROUNDS.md` | 회차별 시간, 점수, 사진 목록 |
 | `netlify.toml`, `_headers` | Netlify 설정(검색에 안 나오게 하는 설정 포함) |
 
 ## 지킬 것
