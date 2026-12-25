@@ -5,7 +5,7 @@
 <title>직장인 아바타 스튜디오</title>
 <meta name="description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta name="robots" content="noindex">
-<meta name="edition" content="25회차">
+<meta name="edition" content="26회차">
 <meta property="og:title" content="직장인 아바타 스튜디오">
 <meta property="og:description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 #stage{position:relative;overflow:hidden;background:#cbcbcf}
 #stage.clear{background:repeating-conic-gradient(#d9d2cf 0 25%,#f5efec 0 50%) 0 0/28px 28px}
 canvas#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-canvas#view:active{cursor:grabbing}
+canvas#view:active{cursor:grabbing}canvas#view.bake{object-fit:contain;pointer-events:none}
 #wait{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:26px;background:#cbcbcf url(poster.webp) center/contain no-repeat;color:#2b1e1c;transition:opacity .5s}
 #wait div{background:#fffaf6e6;padding:10px 16px;border-radius:var(--r);text-align:center;font-weight:600}
 #wait i{display:block;height:6px;border-radius:3px;background:#d9c6bf;margin-top:8px;width:200px;overflow:hidden}#wait b{display:block;height:100%;width:0;background:#b5605d}
