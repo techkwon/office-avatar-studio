@@ -44,6 +44,7 @@ python3 -m http.server 8000
 | `anim.js`, `face.js`, `body.js` | 표정, 입 모양, 동작 |
 | `scene.js` | 배경과 조명 |
 | `film.js` | 고화질 영상(MP4) 뽑기 |
+| `tailg.js` | 머리카락 가닥의 자리와 방향 |
 | `engine.js`, `gl.js` | 3D 그리기 |
 | `core.bin`, `hair.bin`, `model.json`, `*.webp` | 모델과 그림 |
 | `docs` | 제작 과정 글과 사진(깃허브 페이지) |

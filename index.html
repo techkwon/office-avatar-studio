@@ -5,7 +5,7 @@
 <title>직장인 아바타 스튜디오</title>
 <meta name="description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta name="robots" content="noindex">
-<meta name="edition" content="26회차">
+<meta name="edition" content="27회차">
 <meta property="og:title" content="직장인 아바타 스튜디오">
 <meta property="og:description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta property="og:type" content="website">
@@ -31,6 +31,7 @@ canvas#view:active{cursor:grabbing}canvas#view.bake{object-fit:contain;pointer-e
 #wait{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:26px;background:#cbcbcf url(poster.webp) center/contain no-repeat;color:#2b1e1c;transition:opacity .5s}
 #wait div{background:#fffaf6e6;padding:10px 16px;border-radius:var(--r);text-align:center;font-weight:600}
 #wait i{display:block;height:6px;border-radius:3px;background:#d9c6bf;margin-top:8px;width:200px;overflow:hidden}#wait b{display:block;height:100%;width:0;background:#b5605d}
+.opening #shots{visibility:hidden}.opening #top,.opening #panel{opacity:.45;pointer-events:none}
 .over{position:absolute;display:flex;gap:8px;z-index:2}
 #top{left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));justify-content:space-between;pointer-events:none}#top>*{pointer-events:auto}
 .ic{height:44px;min-width:44px;padding:0 12px;border-radius:22px;background:#2b1e1ce0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:15px}
@@ -99,7 +100,7 @@ dialog img,dialog video{display:block;width:100%;max-height:58dvh;object-fit:con
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="opening">
 <div id="app">
   <main id="stage">
     <canvas id="view" aria-label="3D 직장인 아바타. 끌면 돌아가고, 두 손가락으로 확대합니다." tabindex="0"></canvas>
