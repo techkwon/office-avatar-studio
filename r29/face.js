@@ -21,7 +21,7 @@ export function makeFace(E,M){
     shape('browDn'+s,(i)=>{const X=X0(i),y=Y0(i);if(y<8||V[3*i+2]<.09)return null;const w=G(X-16,17)*(y<18?1:G(y-18,19))*lidfree(y);return[-g*2.0*w,-3.7*w,.9*w*G(X-9,8)]});
   }
   const ell=(x,y)=>Math.hypot(Math.max(0,Math.abs(x)-hw*.55)/1.25,y);
-  shape('pucker',(i,x,y,z,t,ins)=>{const w=G(ell(x,y),15.5)*sst(-55,-22,z);if(w<.004)return null;const ax=Math.abs(x)/hw,core=G(ell(x,y),8.5);return[-x*.36*w,(t>.5?.9:-.6)*core*(1-ax*.6)*(1-ins*.5)-y*.10*w,(3.4+2.4*G(ax,.75))*w*(1-.35*ins)]});
+  shape('pucker',(i,x,y,z,t,ins)=>{const w=G(ell(x,y),15.5)*sst(-55,-22,z);if(w<.004)return null;const ax=Math.abs(x)/hw,core=G(ell(x,y),8.5),/* the lips draw into a round, not into a point: they stay full towards the corners */bl=Math.sin(Math.PI*Math.min(1,Math.pow(ax,1.15)))*core;return[-x*.225*w,(t>.5?.35:-.45)*core*(1-ax*.6)*(1-ins*.5)-y*.10*w+(t>.5?-1.0:.8)*bl,(3.4+2.4*G(ax,.75))*w*(1-.35*ins)]});
   shape('wide',(i,x,y,z)=>{const X=Math.abs(x),g=x<0?-1:1,c=G(X-hw,15)*G(y-cy,10.5),l=G(y,9)*Math.min(1,X/hw)*(1-c)*sst(40,20,X);return[g*(3.6*c+1.5*l),.5*c,-1.9*c-.5*l]});
   shape('funnel',(i,x,y,z,t,ins)=>{const w=G(ell(x,y),12)*sst(-55,-22,z);if(w<.004)return null;const e=1-.55*Math.min(1,Math.abs(x)/hw);return[-x*.16*w,(t>.5?-2.3:2.2)*w*e*(1-.2*ins),2.9*w*e*(1-.3*ins)]});
   shape('upUp',(i,x,y,z,t,ins)=>{if(t>.8)return null;const w=(1-t)*sst(-60,-25,z)*sst(1.12,.35,Math.abs(x)/hw)*(y<9?1:G(y-9,9));return[0,3.2*w,(.6-1.1*ins)*w]});

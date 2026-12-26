@@ -36,6 +36,9 @@ python3 -m http.server 8000
 
 ## 파일 안내
 
+- 코드, 모델, 그림은 회차 이름이 붙은 폴더 안에 있음(지금은 `r29`). 판이 바뀌면 폴더 이름도 바뀜
+- 저장소 맨 위에 있는 것: `index.html`, `icon.png`, `og.jpg`, `netlify.toml`, `_headers`, `README.md`, `ROUNDS.md`, `docs`
+
 | 파일 | 하는 일 |
 | --- | --- |
 | `index.html` | 화면 틀과 꾸밈 |
@@ -46,7 +49,7 @@ python3 -m http.server 8000
 | `film.js` | 고화질 영상(MP4) 뽑기 |
 | `tailg.js` | 머리카락 가닥의 자리와 방향 |
 | `engine.js`, `gl.js` | 3D 그리기 |
-| `core.bin`, `hair.bin`, `model.json`, `*.webp` | 모델과 그림 |
+| `*.bin`, `*.json`, `*.webp` | 모델과 그림 |
 | `docs` | 제작 과정 글과 사진(깃허브 페이지) |
 | `ROUNDS.md` | 회차별 시간, 점수, 사진 목록 |
 | `netlify.toml`, `_headers` | Netlify 설정(검색에 안 나오게 하는 설정 포함) |

@@ -5,14 +5,29 @@
 <title>직장인 아바타 스튜디오</title>
 <meta name="description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta name="robots" content="noindex">
-<meta name="edition" content="27회차">
+<meta name="load" content="7109351">
+<meta name="edition" content="29회차">
 <meta property="og:title" content="직장인 아바타 스튜디오">
 <meta property="og:description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://office-avatar-studio.netlify.app/og.jpg">
+<link rel="preload" as="image" href="r29/poster.webp">
+<link rel="preload" as="fetch" crossorigin href="r29/model.json">
+<link rel="preload" as="fetch" crossorigin href="r29/core.bin">
+<link rel="preload" as="fetch" crossorigin href="r29/hair.bin">
+<link rel="modulepreload" href="r29/app.js">
+<link rel="modulepreload" href="r29/engine.js">
+<link rel="modulepreload" href="r29/gl.js">
+<link rel="modulepreload" href="r29/tailg.js">
+<link rel="modulepreload" href="r29/anim.js">
+<link rel="modulepreload" href="r29/face.js">
+<link rel="modulepreload" href="r29/body.js">
+<link rel="modulepreload" href="r29/scene.js">
+<link rel="modulepreload" href="r29/film.js">
+<link rel="modulepreload" href="r29/demo.js">
 <link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="style" data-late href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* colours come from her clothes: skirt brown, cardigan rose, the cream of the small flowers, the gold of the chain */
 :root{color-scheme:dark;--skirt:#2b1e1c;--deep:#1f1513;--lift:#3b2a27;--line:#533d39;--rose:#eeb1ac;--ink:#fbf1ea;--dim:#cdb5ab;--gold:#f0c46c;--h:46dvh;--r:14px}
@@ -28,7 +43,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 #stage.clear{background:repeating-conic-gradient(#d9d2cf 0 25%,#f5efec 0 50%) 0 0/28px 28px}
 canvas#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas#view:active{cursor:grabbing}canvas#view.bake{object-fit:contain;pointer-events:none}
-#wait{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:26px;background:#cbcbcf url(poster.webp) center/contain no-repeat;color:#2b1e1c;transition:opacity .5s}
+#wait{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:26px;background:#cbcbcf url(r29/poster.webp) center/contain no-repeat;color:#2b1e1c;transition:opacity .5s}
 #wait div{background:#fffaf6e6;padding:10px 16px;border-radius:var(--r);text-align:center;font-weight:600}
 #wait i{display:block;height:6px;border-radius:3px;background:#d9c6bf;margin-top:8px;width:200px;overflow:hidden}#wait b{display:block;height:100%;width:0;background:#b5605d}
 .opening #shots{visibility:hidden}.opening #top,.opening #panel{opacity:.45;pointer-events:none}
@@ -95,7 +110,7 @@ dialog{border:0;border-radius:18px;background:var(--skirt);color:var(--ink);padd
 dialog img,dialog video{display:block;width:100%;max-height:58dvh;object-fit:contain;border-radius:12px;background:repeating-conic-gradient(#d9d2cf 0 25%,#f5efec 0 50%) 0 0/24px 24px}dialog h3{margin:0 0 10px;font-size:18px}dialog .row{margin-top:12px}
 @media(min-width:900px){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 420px}#body{height:auto}#panel{box-shadow:-8px 0 30px #0003}#fold{display:none}#tabs{grid-template-columns:repeat(6,1fr)}.only #app{grid-template-columns:1fr}}
 .only #panel,.only #shots{display:none}
-@media(max-width:430px){#reset span{display:none}#top .ic{padding:0 10px}#top:has(.rec) #photo{display:none}}@media(max-width:380px){#photo span{display:none}}
+@media(max-width:430px){#reset span{display:none}#top .ic{padding:0 10px}#top:has(.rec) #photo{display:none}/* her head stands between them: nothing lies over it */#photo span,#rec span{display:none}}@media(max-width:350px){#demo span{display:none}}
 @media(max-height:560px) and (max-width:899px){:root{--h:52dvh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -109,9 +124,11 @@ dialog img,dialog video{display:block;width:100%;max-height:58dvh;object-fit:con
     <div id="wipe" hidden><img alt="원본 그림" src="data:,"><div class="bar"></div><span style="left:12px">원본 그림</span><span style="right:12px">3D</span></div>
     <input id="wipeR" type="range" min="0" max="100" value="50" aria-label="원본과 3D를 견주는 막대" hidden>
     <div id="top" class="over">
-      <button class="ic" id="reset" aria-label="처음대로"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6"/></svg><span>처음대로</span></button>
       <div style="display:flex;gap:8px">
+        <button class="ic" id="reset" aria-label="처음대로"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6"/></svg><span>처음대로</span></button>
         <button class="ic" id="demo" aria-label="데모 세 편 이어 보기"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg><span>데모</span></button>
+      </div>
+      <div style="display:flex;gap:8px">
         <button class="ic" id="photo" aria-label="사진 찍기"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>사진</span></button>
         <button class="ic" id="rec" aria-label="영상 녹화" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>녹화</span></button>
         <button class="ic" id="only" aria-label="화면만 크게"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -131,6 +148,6 @@ dialog img,dialog video{display:block;width:100%;max-height:58dvh;object-fit:con
   <div id="hand" hidden></div>
 </div>
 <dialog id="out"><h3></h3><div id="media"></div><p class="note"></p><div class="row"><button class="chip line" id="shut">닫기</button><button class="chip go" id="save">저장</button></div></dialog>
-<script type="module" src="app.js"></script>
+<script type="module" src="r29/app.js"></script>
 </body>
 </html>
