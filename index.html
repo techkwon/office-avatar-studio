@@ -5,26 +5,26 @@
 <title>직장인 아바타 스튜디오</title>
 <meta name="description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta name="robots" content="noindex">
-<meta name="load" content="7109351">
-<meta name="edition" content="29회차">
+<meta name="load" content="7111599">
+<meta name="edition" content="31회차">
 <meta property="og:title" content="직장인 아바타 스튜디오">
 <meta property="og:description" content="단추 하나로 저절로 움직이는 데모 세 편. 가상의 직장인 아바타를 돌려 보고 표정, 동작, 대사, 조명, 배경을 바꿔 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://office-avatar-studio.netlify.app/og.jpg">
-<link rel="preload" as="image" href="r29/poster.webp">
-<link rel="preload" as="fetch" crossorigin href="r29/model.json">
-<link rel="preload" as="fetch" crossorigin href="r29/core.bin">
-<link rel="preload" as="fetch" crossorigin href="r29/hair.bin">
-<link rel="modulepreload" href="r29/app.js">
-<link rel="modulepreload" href="r29/engine.js">
-<link rel="modulepreload" href="r29/gl.js">
-<link rel="modulepreload" href="r29/tailg.js">
-<link rel="modulepreload" href="r29/anim.js">
-<link rel="modulepreload" href="r29/face.js">
-<link rel="modulepreload" href="r29/body.js">
-<link rel="modulepreload" href="r29/scene.js">
-<link rel="modulepreload" href="r29/film.js">
-<link rel="modulepreload" href="r29/demo.js">
+<link rel="preload" as="image" href="r31/poster.webp">
+<link rel="preload" as="fetch" crossorigin href="r31/model.json">
+<link rel="preload" as="fetch" crossorigin href="r31/core.bin">
+<link rel="preload" as="fetch" crossorigin href="r31/hair.bin">
+<link rel="modulepreload" href="r31/app.js">
+<link rel="modulepreload" href="r31/engine.js">
+<link rel="modulepreload" href="r31/gl.js">
+<link rel="modulepreload" href="r31/tailg.js">
+<link rel="modulepreload" href="r31/anim.js">
+<link rel="modulepreload" href="r31/face.js">
+<link rel="modulepreload" href="r31/body.js">
+<link rel="modulepreload" href="r31/scene.js">
+<link rel="modulepreload" href="r31/film.js">
+<link rel="modulepreload" href="r31/demo.js">
 <link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="style" data-late href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -43,7 +43,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 #stage.clear{background:repeating-conic-gradient(#d9d2cf 0 25%,#f5efec 0 50%) 0 0/28px 28px}
 canvas#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas#view:active{cursor:grabbing}canvas#view.bake{object-fit:contain;pointer-events:none}
-#wait{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:26px;background:#cbcbcf url(r29/poster.webp) center/contain no-repeat;color:#2b1e1c;transition:opacity .5s}
+#wait{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:26px;background:#c7c6cb url(r31/poster.webp) center/contain no-repeat;color:#2b1e1c;transition:opacity .5s}
 #wait div{background:#fffaf6e6;padding:10px 16px;border-radius:var(--r);text-align:center;font-weight:600}
 #wait i{display:block;height:6px;border-radius:3px;background:#d9c6bf;margin-top:8px;width:200px;overflow:hidden}#wait b{display:block;height:100%;width:0;background:#b5605d}
 .opening #shots{visibility:hidden}.opening #top,.opening #panel{opacity:.45;pointer-events:none}
@@ -148,6 +148,6 @@ dialog img,dialog video{display:block;width:100%;max-height:58dvh;object-fit:con
   <div id="hand" hidden></div>
 </div>
 <dialog id="out"><h3></h3><div id="media"></div><p class="note"></p><div class="row"><button class="chip line" id="shut">닫기</button><button class="chip go" id="save">저장</button></div></dialog>
-<script type="module" src="r29/app.js"></script>
+<script type="module" src="r31/app.js"></script>
 </body>
 </html>
