@@ -69,7 +69,7 @@ export function makeDemo(A){ // A: what the studio lends: $, S (get/set), G, C, 
   d.title=(t,s)=>{card.querySelector('b').textContent=t;card.querySelector('span').textContent=s;card.hidden=false;cardT=(function*(){yield*glide(k=>{card.style.opacity=k},.5);yield*d.rest(2.4);yield*glide(k=>{card.style.opacity=1-k},.6);card.hidden=true})();cardT.next()};
   const face=()=>{btn.classList.toggle('on',!!main);btn.querySelector('span').textContent=main?'멈추기':'데모';btn.querySelector('path').setAttribute('d',main?'M7 7h10v10H7z':'M8 5.5l11 6.5-11 6.5z');btn.setAttribute('aria-label',main?'데모 멈추기':'데모 세 편 이어 보기')};
   const tidy=()=>{main=track=want=cardT=on=null;hx=hy=null;hand.hidden=card.hidden=true;hand.classList.remove('down');A.hush();face()};
-  const back=()=>{A.S={...before,tab:'demo'};A.clear();A.view('face');A.sync();A.panel()};
+  const back=()=>{A.S={...before,tab:'demo'};A.clear();G.az=0;G.el=.03;A.view('face');A.sync();A.panel()};
   function*reel(list){for(const f of list){want=()=>{A.S=A.stage(before,f);A.clear();A.sync();A.panel();on=f;d.next=f.film(d);d.next.next()};while(want)yield;hand.hidden=true;hx=null;yield*(function*(g){let dt=yield;for(;;){if(g.next(dt).done)return;dt=yield}})(d.next)}want=back;while(want)yield}
   d.play=ids=>{if(main)tidy();else before=structuredClone(A.S);A.open();main=reel(ids?DEMOS.filter(f=>ids.includes(f.id)):DEMOS);main.next();face()};
   // the stop button puts things back; touching any control keeps the scene and hands it over

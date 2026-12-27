@@ -2,7 +2,7 @@
 import {makeEngine,persp,look,mul,PARTS} from './engine.js';import {makeFace} from './face.js';import {makeBody} from './body.js';import {makeLife,speech,FACES,MOVES,STANCE} from './anim.js';import {LIGHTS,BACKS,setBack,setLight,thumb} from './scene.js';import {makeDemo,DEMOS} from './demo.js';
 const $=q=>document.querySelector(q),cl=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,el=(t,p={},...k)=>{const e=document.createElement(t);for(const n in p)n in e&&n!=='list'?e[n]=p[n]:e.setAttribute(n,p[n]);e.append(...k);return e};
 const stage=$('#stage'),cv=$('#view'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const START=()=>({tab:'demo',face:'base',strength:100,stance:'easy',speed:'1',light:'studio',power:100,warm:0,shadow:75,lock:true,laz:null,lel:null,back:'grey',on:{follow:true,blink:true,breath:true,sway:!still,physics:true,gesture:true,cap:true,count:false},man:{},apart:0,name:'하늘 대리',voice:'none',vrate:100,lines:null,view:'face'});
+const START=()=>({tab:'demo',face:'base',strength:100,stance:'easy',speed:'1',light:'studio',power:100,warm:0,shadow:75,lock:true,laz:null,lel:null,back:'grey',on:{follow:false,blink:true,breath:true,sway:!still,physics:true,gesture:true,cap:true,count:false},man:{},apart:0,name:'하늘 대리',voice:'none',vrate:100,lines:null,view:'face'});
 const SAMPLES=[['첫 출근 인사',[['안녕하세요! 오늘부터 함께 일하게 되었습니다.','smile','bow','full'],['아직 모르는 것이 많지만 열심히 배우겠습니다.','flutter','explain','upper'],['잘 부탁드립니다!','laugh','cheer','upper']]],
  ['회의 시작',[['자, 그럼 회의를 시작하겠습니다.','confident','explain','upper'],['오늘 안건은 모두 세 가지입니다.','focus','point','upper'],['편하게 의견 주세요.','smile','nod','face']]],
  ['퇴근 시간',[['어? 벌써 여섯 시네요.','surprise','tilt','face'],['오늘도 정말 수고 많으셨습니다.','smile','bow','full'],['내일 봬요!','eyesmile','wave','upper']]]];

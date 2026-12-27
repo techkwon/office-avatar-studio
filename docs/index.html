@@ -26,7 +26,7 @@ a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(-
 #top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px}
 #top img{-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
 #top p{font-size:19px}#top small{display:block;font-size:14px;color:#54443f;margin-top:16px}
-.go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:#2b1e1c;color:#fbf1ea;font-weight:700;text-decoration:none;margin-top:8px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:#2b1e1c;color:#fbf1ea;font-weight:700;text-decoration:none;margin:8px 8px 0 0}.go.alt{background:none;color:#2b1e1c;box-shadow:inset 0 0 0 2px #2b1e1c}
 nav{border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}nav div{max-width:1120px;margin:auto;display:flex;gap:24px;overflow-x:auto}nav a{flex:none;padding:14px 0;font-size:16px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
 .rose{background:var(--rose)}.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 56px}
 .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.pair{margin:0}.pair div{display:grid;grid-template-columns:1fr 1fr;gap:3px}.pair span{font-size:14px;font-weight:600;padding:7px 0 0}.pair figcaption{font-weight:700;font-size:18px;margin-bottom:8px}
@@ -52,8 +52,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <div>
 <h1>3D 직장인 아바타 제작 과정</h1>
 <p>그림 2장을 기준으로 두 가지 방식을 겨루게 하고, 장점만 합쳐 웹에 공개한 뒤 31회차까지 고친 기록</p>
-<a class="go" href="https://office-avatar-studio.netlify.app">아바타 스튜디오 열기</a>
-<small>2026. 12. 22.(화) 21:23 시작, 12. 23.(수) 20:51 첫 공개. 약 23시간 반(쉬거나 기다린 시간 포함)<br>12. 27.(일) 10:46 마침. 시작부터 109시간 23분(쉬거나 기다린 시간 포함)<br>지금 스튜디오는 마지막 판인 <span data-v="pub">31</span>회차 판(<span data-v="pubt">12. 27.(일) 10:46</span>부터)<br>사진은 31회차 판의 모습</small>
+<a class="go" href="https://office-avatar-studio.netlify.app">아바타 스튜디오 열기</a><a class="go alt" href="https://techkwon.github.io/office-avatar-studio/front/">정면이 가장 잘 나온 판 보기</a>
+<small>2026. 12. 22.(화) 21:23 시작, 12. 23.(수) 20:51 첫 공개. 약 23시간 반(쉬거나 기다린 시간 포함)<br>12. 27.(일) 10:46 마침. 시작부터 109시간 23분(쉬거나 기다린 시간 포함)<br>지금 스튜디오는 마지막 판인 <span data-v="pub">31</span>회차 판(<span data-v="pubt">12. 27.(일) 10:46</span>부터)<br>정면이 가장 잘 나온 판은 설계도 그림을 입체 위에 겹친 22회차 판. 마지막 판은 겹치지 않은 입체<br>사진은 31회차 판의 모습</small>
 </div>
 <img src="img/first-31.webp" width="1000" height="1160" alt="분홍 가디건과 꽃무늬 갈색 치마를 입은 3D 직장인 아바타의 상반신. 31회차 판">
 </div></header>
@@ -207,7 +207,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 
 <section class="band" id="log" style="padding-top:0"><div class="in">
 <h2>회차 기록</h2>
-<ul class="lead"><li>마지막 회차가 맨 위. 31회차를 끝으로 모델 고치기를 마침. 32회차는 없음</li><li>공개 스튜디오는 맥미니에서 시험하고, 공개를 막을 흠까지 고친 마지막 판. <span data-v="pub">31</span>회차 판</li><li>사진 속 SHEET와 시트는 AI로 만든 설계도, 숫자는 회차. 누르면 크게 보임. 채점 뒤에 손본 곳이 들어 있을 수 있음. 22회차와 26회차는 어느 판의 사진인지 사진 아래에 적음</li><li>회차마다 걸린 시간은 깃허브의 <a href="https://github.com/techkwon/office-avatar-studio/blob/main/ROUNDS.md">회차별 기록</a>에 있음. 그 표의 "시트 방향"은 여기의 "설계도와 같은 방향", "돌려 볼 때"는 "사이 각도". 시각은 22회차까지 채점을 마친 때, 23회차부터 회차를 마친 때(26회차부터는 공개까지 마친 때). 28회차와 30회차는 끝난 때를 따로 재지 않음. 22회차만 그 표의 시각과 다름(그 표는 공개까지 마친 18:15)</li><li>점수마다 가장 높은 판은 따로 보관함.<span data-v="best"></span></li></ul>
+<ul class="lead"><li>마지막 회차가 맨 위. 31회차를 끝으로 모델 고치기를 마침. 32회차는 없음</li><li>공개 스튜디오는 맥미니에서 시험하고, 공개를 막을 흠까지 고친 마지막 판. <span data-v="pub">31</span>회차 판</li><li>사진 속 SHEET와 시트는 AI로 만든 설계도, 숫자는 회차. 누르면 크게 보임. 채점 뒤에 손본 곳이 들어 있을 수 있음. 22회차와 26회차는 어느 판의 사진인지 사진 아래에 적음</li><li>회차마다 걸린 시간은 깃허브의 <a href="https://github.com/techkwon/office-avatar-studio/blob/main/ROUNDS.md">회차별 기록</a>에 있음. 그 표의 "시트 방향"은 여기의 "설계도와 같은 방향", "돌려 볼 때"는 "사이 각도". 시각은 22회차까지 채점을 마친 때, 23회차부터 회차를 마친 때(26회차부터는 공개까지 마친 때). 28회차와 30회차는 끝난 때를 따로 재지 않음. 22회차만 그 표의 시각과 다름(그 표는 공개까지 마친 18:15)</li><li>점수마다 가장 높은 판은 따로 보관함.<span data-v="best"></span></li><li><a href="https://techkwon.github.io/office-avatar-studio/front/">22회차 판은 따로 연 화면</a>에서 정면부터 직접 돌려 볼 수 있음. 같은 심사에서 설계도와 같은 방향의 점수는 21회차가 1.7점 더 높지만, 정면은 두 판이 거의 같아 보임. 22회차는 사이 각도가 3.3점 더 높고 고개를 움직일 때 덜 튀어서 고름. 아쉬운 점은 상반신과 전신에서 고개가 화면 왼쪽으로 조금 기울어 보이는 것과, 얼굴 크기에서 눈을 깜빡일 때 21회차보다 더 튀는 것</li></ul>
 <div id="logs"></div>
 <details id="more"><summary><span><span id="moret"></span> 기록 보기</span></summary><div id="logs2"></div></details>
 <details><summary>0~10회차 기록 보기</summary><table><thead><tr><th>회차</th><th>바뀐 점</th></tr></thead><tbody id="old"></tbody></table></details>
